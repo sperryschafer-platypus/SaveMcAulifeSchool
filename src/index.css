@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400&family=Roboto+Condensed:wght@700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-[#F8FAFC] text-navy font-body antialiased;
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-gentle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+.animate-slide-down {
+  animation: slide-down 0.25s ease-out both;
+}
+
+.animate-pulse-gentle {
+  animation: pulse-gentle 2s ease-in-out infinite;
+}
+
+.yard-sign-art {
+  container-type: inline-size;
+  aspect-ratio: 3 / 2;
+  background: #14277c;
+  padding: 3.25% 1.7%;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.yard-sign-frame {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  border: 0.7cqw solid #d9a900;
+  padding: 4.2% 5.5% 3.6%;
+  text-align: center;
+}
+
+.yard-sign-header,
+.yard-sign-footer {
+  color: #fff;
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.yard-sign-header {
+  white-space: nowrap;
+  font-size: 4.35cqw;
+}
+
+.yard-sign-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  color: #fff;
+  font-family: 'Roboto Condensed', Impact, sans-serif;
+  font-size: 8.4cqw;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  text-transform: none;
+}
+
+.yard-sign-main--two {
+  font-size: 10.4cqw;
+  line-height: 1.12;
+}
+
+.yard-sign-main--dense {
+  font-size: 7.2cqw;
+  line-height: 1.28;
+}
+
+.yard-sign-main-line {
+  display: block;
+  max-width: 100%;
+}
+
+.yard-sign-footer {
+  white-space: nowrap;
+  font-size: 4.2cqw;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: fixed;
+    inset: 0;
+  }
+  @page {
+    size: landscape;
+    margin: 0;
+  }
+}
